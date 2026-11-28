@@ -1,4 +1,4 @@
-import { state } from "./state.js";
+import { state, MAX_ERRORS } from "./state.js";
 import { solution } from "./puzzle.js";
 import { flyCoconut } from "./animations/flyCoconut.js";
 import { coconutRain } from "./animations/coconutRain.js";
@@ -39,6 +39,10 @@ function animateScore(el, from, to, duration = 400) {
   el._rafId = requestAnimationFrame(step);
 }
 
+export function renderErrors() {
+  document.getElementById("errors").innerText = `${state.errors} / ${MAX_ERRORS}`;
+}
+
 export function placeNumber(tile, num) {
   if (isLocked(tile)) return;
   if (state.errors >= 8) return;
@@ -72,7 +76,7 @@ export function placeNumber(tile, num) {
     }, 650);
   } else {
     state.errors += 1;
-    document.getElementById("errors").innerText = `${state.errors} / 8`;
+    renderErrors();
     tile.classList.add("tile-wrong");
     playSfx("mistake");
     if (state.errors >= 8) {

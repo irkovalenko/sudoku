@@ -46,3 +46,10 @@ export function updateProgress({ celebrate = true } = {}) {
     }
   }
 }
+
+export function resetProgress() {
+  reached.clear();
+  document.querySelectorAll(".node").forEach((n) => n.classList.remove("reached"));
+  const fill = document.getElementById("progress-fill");
+  if (fill) fill.style.width = "0%";
+}

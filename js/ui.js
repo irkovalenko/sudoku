@@ -1,11 +1,13 @@
 import { board } from "./puzzle.js";
+import { state } from "./state.js";
 import { createTile } from "./tile.js";
-import { selectNumber, selectTile, eraseTile, moveSelection, giveHint, giveSolution } from "./actions.js";
+import { renderErrors, selectNumber, selectTile, eraseTile, moveSelection, giveHint, giveSolution } from "./actions.js";
 import { undo } from "./history.js";
 import { openModal, isModalOpen } from "./modal.js";
 import { helpTeasingMessages } from "./messages.js";
 import { coconutRain } from "./animations/coconutRain.js";
 import { updateNumberPad } from "./numberpad.js";
+import { resetProgress } from "./progress.js";
 import { isSilent, toggleSilent, startMusic } from "./audio.js";
 
 const arrows = {
@@ -38,6 +40,23 @@ export function buildBoard() {
         }
     }
     updateNumberPad({ celebrate: false });
+}
+
+export function restartGame() {
+    document.getElementById("board").replaceChildren();
+
+    state.scores = 0;
+    state.errors = 0;
+    state.history = [];
+    state.tileSelected = null;
+    state.numSelected = null;
+    document.getElementById("score").innerText = 0;
+    renderErrors();
+    document.querySelectorAll(".number-selected")
+        .forEach((el) => el.classList.remove("number-selected"));
+
+    resetProgress();
+    buildBoard();
 }
 
 export function bindControls() {
