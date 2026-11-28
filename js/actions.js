@@ -2,7 +2,7 @@ import { state } from "./state.js";
 import { solution } from "./puzzle.js";
 import { flyCoconut } from "./animations/flyCoconut.js";
 import {
-  getValue, setValue,isLocked, setTileSelected,
+  getValue, setValue, isLocked, setTileSelected,
 } from "./tile.js";
 import { saveHistory } from "./history.js";
 import { updateNumberPad } from "./numberpad.js";
@@ -61,11 +61,13 @@ export function placeNumber(tile, num) {
     state.scores += 1;
     const target = state.scores;
 
-  flyCoconut(scoreEl, () => {
-  animateScore(scoreEl, target - 1, target);
-  playSfx("score");
-});
-    musicScore.play();
+    flyCoconut(scoreEl, () => {
+      animateScore(scoreEl, target - 1, target);
+    });
+
+    setTimeout(() => {
+      playSfx("score");
+    }, 650);
   } else {
     state.errors += 1;
     document.getElementById("errors").innerText = state.errors;
