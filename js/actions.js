@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { solution } from "./puzzle.js";
 import { flyCoconut } from "./animations/flyCoconut.js";
+import { coconutRain } from "./animations/coconutRain.js";
 import {
   getValue, setValue, isLocked, setTileSelected,
 } from "./tile.js";
@@ -40,6 +41,7 @@ function animateScore(el, from, to, duration = 400) {
 
 export function placeNumber(tile, num) {
   if (isLocked(tile)) return;
+  if (state.errors >= 8) return;
 
   if (state.notesMode) {
     if (getValue(tile) !== "") return;
@@ -70,9 +72,13 @@ export function placeNumber(tile, num) {
     }, 650);
   } else {
     state.errors += 1;
-    document.getElementById("errors").innerText = state.errors;
+    document.getElementById("errors").innerText = `${state.errors} / 8`;
     tile.classList.add("tile-wrong");
     playSfx("mistake");
+    if (state.errors >= 8) {
+      giveSolution();
+      coconutRain();
+    }
   }
   updateNumberPad();
 }
