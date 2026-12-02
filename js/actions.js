@@ -3,7 +3,7 @@ import { solution } from "./puzzle.js";
 import { flyCoconut } from "./animations/flyCoconut.js";
 import { coconutRain } from "./animations/coconutRain.js";
 import {
-  getValue, setValue, isLocked, setTileSelected,
+  getValue, setValue, getNotes, setNotes, toggleNote, isLocked, setTileSelected,
 } from "./tile.js";
 import { saveHistory } from "./history.js";
 import { updateNumberPad } from "./numberpad.js";
@@ -100,6 +100,11 @@ export function selectTile(tile) {
   if (state.numSelected) placeNumber(tile, state.numSelected.id);
 }
 
+export function toggleNotesMode() {
+  state.notesMode = !state.notesMode;
+  document.getElementById("notes").classList.toggle("tool-active", state.notesMode);
+}
+
 export function moveSelection(dr, dc) {
   const current = state.tileSelected;
   const clamp = (n) => Math.max(0, Math.min(8, n));
@@ -120,6 +125,7 @@ export function eraseTile() {
 
   saveHistory(tile);
   setValue(tile, "");
+  setNotes(tile, "");
   tile.classList.remove("tile-wrong");
   updateNumberPad();
 }
@@ -147,7 +153,7 @@ export function giveSolution() {
     for (let c = 0; c < 9; c++) {
       const tile = document.getElementById(`${r}-${c}`);
       if (isLocked(tile)) continue;
-
+      setNotes(tile, "");
       setValue(tile, solution[r][c]);
       tile.classList.remove("tile-wrong");
     }

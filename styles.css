@@ -254,6 +254,23 @@ body::after {
     border-radius: 999px;
 }
 
+.notes {
+    position: absolute;
+    inset: 1px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    font-size: clamp(8px, 2.2vw, 11px);
+    color: #5b6b78;
+    pointer-events: none;
+}
+
+.notes span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 
 #numbers {
     width: min(94vw, 560px);

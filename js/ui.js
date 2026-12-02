@@ -1,7 +1,7 @@
 import { board } from "./puzzle.js";
 import { state } from "./state.js";
 import { createTile } from "./tile.js";
-import { renderErrors, selectNumber, selectTile, eraseTile, moveSelection, giveHint, giveSolution } from "./actions.js";
+import { renderErrors, selectNumber, selectTile, eraseTile, moveSelection, toggleNotesMode, giveHint, giveSolution } from "./actions.js";
 import { undo } from "./history.js";
 import { openModal, isModalOpen } from "./modal.js";
 import { helpTeasingMessages } from "./messages.js";
@@ -62,6 +62,7 @@ export function restartGame() {
 export function bindControls() {
     document.getElementById("undo").addEventListener("click", undo);
     document.getElementById("erase").addEventListener("click", eraseTile);
+    document.getElementById("notes").addEventListener("click", toggleNotesMode);
     document.getElementById("help").addEventListener("click", () => {
         openModal(helpTeasingMessages[0], [
             {
