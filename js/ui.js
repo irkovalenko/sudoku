@@ -1,10 +1,10 @@
 import { board } from "./puzzle.js";
 import { state } from "./state.js";
 import { createTile } from "./tile.js";
-import { renderErrors, selectNumber, selectTile, eraseTile, moveSelection, toggleNotesMode, giveHint, giveSolution } from "./actions.js";
+import { renderErrors, selectNumber, selectTile, clearAll, moveSelection, toggleNotesMode, giveHint, giveSolution } from "./actions.js";
 import { undo } from "./history.js";
 import { openModal, isModalOpen } from "./modal.js";
-import { helpTeasingMessages } from "./messages.js";
+import { helpTeasingMessages, wstecznyMessage } from "./messages.js";
 import { coconutRain } from "./animations/coconutRain.js";
 import { updateNumberPad } from "./numberpad.js";
 import { resetProgress } from "./progress.js";
@@ -61,7 +61,10 @@ export function restartGame() {
 
 export function bindControls() {
     document.getElementById("undo").addEventListener("click", undo);
-    document.getElementById("erase").addEventListener("click", eraseTile);
+    document.getElementById("erase").addEventListener("click", () => {
+        openModal(wstecznyMessage[0]);
+        clearAll();
+    });
     document.getElementById("notes").addEventListener("click", toggleNotesMode);
     document.getElementById("help").addEventListener("click", () => {
         openModal(helpTeasingMessages[0], [
@@ -92,7 +95,7 @@ export function bindControls() {
             const btn = document.getElementById(key);
             if (btn.style.visibility !== "hidden") selectNumber(btn);
         } else if (key === "backspace" || key === "delete") {
-            eraseTile();
+            clearAll();
         } else if (arrows[key]) {
             e.preventDefault();
             moveSelection(...arrows[key]);
