@@ -48,10 +48,17 @@ export function placeNumber(tile, num) {
   if (state.errors >= 8) return;
 
   if (state.notesMode) {
-    if (getValue(tile) !== "") return;
-    saveHistory(tile);
-    toggleNote(tile, num);
-    return;
+    const isWrong = tile.classList.contains("tile-wrong");
+  if (getValue(tile) !== "" && !isWrong) return;
+
+  saveHistory(tile);
+  if (isWrong) {
+    setValue(tile, "");
+    tile.classList.remove("tile-wrong");
+  }
+  toggleNote(tile, num);
+  updateNumberPad();
+  return;
   }
 
   if (getValue(tile) === num) return;
@@ -88,16 +95,12 @@ export function placeNumber(tile, num) {
 }
 
 export function selectNumber(numberEl) {
-  if (state.numSelected) state.numSelected.classList.remove("number-selected");
-  state.numSelected = numberEl;
-  numberEl.classList.add("number-selected");
-
-  if (state.tileSelected) placeNumber(state.tileSelected, numberEl.id);
+  if (!state.tileSelected) return;
+  placeNumber(state.tileSelected, numberEl.id);
 }
 
 export function selectTile(tile) {
   setTileSelected(tile);
-  if (state.numSelected) placeNumber(tile, state.numSelected.id);
 }
 
 export function toggleNotesMode() {
