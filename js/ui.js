@@ -1,5 +1,5 @@
 import { board } from "./puzzle.js";
-import { state } from "./state.js";
+import { state, MAX_ERRORS } from "./state.js";
 import { createTile } from "./tile.js";
 import {
     renderErrors,
@@ -15,10 +15,15 @@ import {
 import { undo } from "./history.js";
 import { openModal, isModalOpen } from "./modal.js";
 import { helpTeasingMessages, retryMessage } from "./messages.js";
+import { initIdleTurtle } from "./animations/idleTurtle.js";
 import { washAway } from "./animations/washAway.js";
 import { updateNumberPad } from "./numberpad.js";
 import { resetProgress } from "./progress.js";
 import { isSilent, toggleSilent, startMusic } from "./audio.js";
+
+initIdleTurtle({
+    canRun: () => !isModalOpen() && state.errors < MAX_ERRORS,
+});
 
 const arrows = {
     arrowup: [-1, 0],
