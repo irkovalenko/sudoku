@@ -1,6 +1,7 @@
 import { state, MAX_ERRORS } from "./state.js";
 import { solution } from "./puzzle.js";
 import { flyCoconut } from "./animations/flyCoconut.js";
+import { flySeagull } from "./animations/flySeagull.js";
 import { coconutRain } from "./animations/coconutRain.js";
 import {
   getValue, setValue, setNotes, toggleNote, isLocked, setTileSelected,
@@ -85,13 +86,15 @@ export function placeNumber(tile, num) {
     }, 650);
   } else {
     state.errors += 1;
-    renderErrors();
     tile.classList.add("tile-wrong");
-    playSfx("mistake");
-    if (state.errors >= MAX_ERRORS) {
-      giveUp();
-      return;
-    }
+
+    const errorsEl = document.getElementById("errors");
+    flySeagull(tile, errorsEl, () => {
+      renderErrors();
+      playSfx("mistake");
+      if (state.errors >= MAX_ERRORS) giveUp();
+    });
+    return;
   }
   updateNumberPad();
 }
