@@ -45,20 +45,22 @@ export function renderErrors() {
 
 export function placeNumber(tile, num) {
   if (isLocked(tile)) return;
-  if (state.errors >= 8) return;
+  if (state.errors >= MAX_ERRORS) {
+    return;
+  };
 
   if (state.notesMode) {
     const isWrong = tile.classList.contains("tile-wrong");
-  if (getValue(tile) !== "" && !isWrong) return;
+    if (getValue(tile) !== "" && !isWrong) return;
 
-  saveHistory(tile);
-  if (isWrong) {
-    setValue(tile, "");
-    tile.classList.remove("tile-wrong");
-  }
-  toggleNote(tile, num);
-  updateNumberPad();
-  return;
+    saveHistory(tile);
+    if (isWrong) {
+      setValue(tile, "");
+      tile.classList.remove("tile-wrong");
+    }
+    toggleNote(tile, num);
+    updateNumberPad();
+    return;
   }
 
   if (getValue(tile) === num) return;
@@ -86,9 +88,9 @@ export function placeNumber(tile, num) {
     renderErrors();
     tile.classList.add("tile-wrong");
     playSfx("mistake");
-    if (state.errors >= 8) {
-      giveSolution();
-      coconutRain();
+    if (state.errors >= MAX_ERRORS) {
+      giveUp();
+      return;
     }
   }
   updateNumberPad();
@@ -119,6 +121,18 @@ export function moveSelection(dr, dc) {
     c = clamp(cc + dc);
   }
   setTileSelected(document.getElementById(`${r}-${c}`));
+}
+
+export function clearTile() {
+  const tile = state.tileSelected;
+  if (!tile || isLocked(tile)) return;
+  if (getValue(tile) === "" && getNotes(tile) === "") return;
+
+  saveHistory(tile);
+  setValue(tile, "");
+  setNotes(tile, "");
+  tile.classList.remove("tile-wrong");
+  updateNumberPad();
 }
 
 export function clearAll() {
@@ -163,4 +177,11 @@ export function giveSolution() {
     }
   }
   updateNumberPad({ celebrate: false });
+}
+
+export function giveUp() {
+  giveSolution();
+  coconutRain().then(() => {
+    document.dispatchEvent(new CustomEvent("game-over"));
+  });
 }

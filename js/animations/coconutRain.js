@@ -6,6 +6,8 @@ const HIT = DURATION * 0.8;
 
 export function coconutRain(count = 25) {
   const size = Math.min(40, window.innerWidth * 0.09);
+  const finished = [];
+
   for (let i = 0; i < count; i++) {
     const el = document.createElement("span");
     el.textContent = "🥥";
@@ -32,6 +34,11 @@ export function coconutRain(count = 25) {
     );
     playImpact((i * 90 + HIT) / 1000);
     if (i % 5 === 2) impactBurst(i * 90 + HIT);
-    anim.onfinish = () => el.remove();
+
+    finished.push(
+      anim.finished.then(() => el.remove()).catch(() => el.remove())
+    );
   }
+
+  return Promise.all(finished);
 }
