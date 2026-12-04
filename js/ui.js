@@ -145,21 +145,34 @@ export function bindControls() {
         }
     });
 
-    const silentBtn = document.getElementById("silent");
+    const musicBtn = document.getElementById("music");
+    const musicIcon = musicBtn.querySelector("img");
 
     const renderSilent = () => {
         const muted = isSilent();
 
-        silentBtn.classList.toggle("tool-active", !muted);
-        silentBtn.querySelector(".tool-emoji").textContent = muted ? "🔇" : "🔊";
+        musicBtn.classList.toggle("tool-active", !muted);
+
+        musicIcon.src = muted
+            ? "media/images/tools/silent_mode.svg"
+            : "media/images/tools/music.svg";
+
+        musicBtn.dataset.tooltip = muted ? "music off" : "music on";
+        musicBtn.setAttribute(
+            "aria-label",
+            muted ? "Turn music on" : "Turn music off"
+        );
     };
 
     renderSilent();
 
-    silentBtn.addEventListener("click", () => {
+    musicBtn.addEventListener("click", () => {
         const muted = toggleSilent();
+
         renderSilent();
 
-        if (!muted) startMusic();
+        if (!muted) {
+            startMusic();
+        }
     });
 }

@@ -539,11 +539,6 @@ body::after {
   40%  { scale: 1.6; }
 }
 
-.tool-emoji {
-    font-size: 26px;
-    line-height: 1;
-}
-
 @keyframes modal-fade {
     from {
         opacity: 0;
