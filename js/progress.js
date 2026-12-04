@@ -11,6 +11,11 @@ const MILESTONES = [
   { at: 100 },
 ];
 const reached = new Set();
+reached.add(0);
+
+function initializeProgress() {
+  document.querySelector('.node[data-at="0"]')?.classList.add("reached");
+}
 
 function measure() {
   let total = 0, correct = 0;
@@ -26,6 +31,7 @@ function measure() {
 }
 
 export function updateProgress({ celebrate = true } = {}) {
+  initializeProgress();
   const pct = measure();
 
   const fill = document.getElementById("progress-fill");
@@ -49,7 +55,10 @@ export function updateProgress({ celebrate = true } = {}) {
 
 export function resetProgress() {
   reached.clear();
+  reached.add(0);
+  document.querySelectorAll(".node:not([data-at='0'])").forEach((n) => n.classList.remove("reached"));
   document.querySelectorAll(".node").forEach((n) => n.classList.remove("reached"));
+  initializeProgress();
   const fill = document.getElementById("progress-fill");
   if (fill) fill.style.width = "0%";
 }

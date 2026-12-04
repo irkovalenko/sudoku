@@ -33,10 +33,12 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
     label.textContent = caption;
     Object.assign(label.style, {
       marginTop: "8px",
-      fontSize: `${Math.max(18, size * 0.22)}px`,
+      fontSize: `${Math.min(Math.max(28, size * 0.4), window.innerWidth / (caption.length * 0.55))}px`,
       fontWeight: "bold",
       whiteSpace: "nowrap",
       color: "#090909",
+      webkitTextStroke: `${Math.max(4, size * 0.05)}px #9892ba`,
+      paintOrder: "stroke fill",
       textShadow: "0 2px 6px rgba(0, 40, 90, 0.7)",
     });
     stage.append(label);
