@@ -15,13 +15,54 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
     zIndex: "9999",
   });
 
+
   const stage = document.createElement("div");
+
   Object.assign(stage.style, {
     position: "relative",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
+    zIndex: "1",
+    padding: "30px 45px",
+    borderRadius: "28px",
+    background: `
+    radial-gradient(
+      ellipse,
+      rgba(255,255,255,0.55) 0%,
+      rgba(255,235,205,0.25) 60%,
+      transparent 100%
+    )
+  `,
+    filter: "drop-shadow(0 8px 18px rgba(100,65,20,0.2))",
   });
+
+  const halo = document.createElement("div");
+
+  Object.assign(halo.style, {
+    position: "absolute",
+    width: `${size * 2.8}px`,
+    height: `${size * 2.3}px`,
+    left: "50%",
+    top: "45%",
+    transform: "translate(-50%, -50%)",
+    borderRadius: "50%",
+    background: `
+    radial-gradient(
+      ellipse,
+      rgba(255, 202, 125, 0.65) 0%,
+      rgba(255, 224, 180, 0.48) 40%,
+      rgba(255, 238, 210, 0.22) 68%,
+      transparent 100%
+    )
+  `,
+    filter: "blur(12px)",
+    pointerEvents: "none",
+    zIndex: "0",
+  });
+
+  stage.append(halo);
+
 
   const main = document.createElement("span");
   main.textContent = emoji;
@@ -33,11 +74,13 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
     label.textContent = caption;
     Object.assign(label.style, {
       marginTop: "8px",
+      fontFamily: '"Impact", "Marker Felt", Comic Sans MS, sans-serif',
       fontSize: `${Math.min(Math.max(28, size * 0.4), window.innerWidth / (caption.length * 0.55))}px`,
       fontWeight: "bold",
+      letterSpacing: "1px",
       whiteSpace: "nowrap",
       color: "#090909",
-      webkitTextStroke: `${Math.max(4, size * 0.05)}px #9892ba`,
+      webkitTextStroke: `${Math.max(4, size * 0.05)}px #e3e2e6`,
       paintOrder: "stroke fill",
       textShadow: "0 2px 6px rgba(0, 40, 90, 0.7)",
     });
