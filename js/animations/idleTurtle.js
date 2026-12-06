@@ -44,7 +44,12 @@ export function initIdleTurtle({
 
         turtle = document.createElement("div");
         turtle.className = "turtle";
-        turtle.innerHTML = "<span>🐢</span>";
+        turtle.innerHTML = `
+  <div class="turtle-message">
+    Coś wolno Ci idzie ...
+  </div>
+  <span class="turtle-emoji">🐢</span>
+`;
         Object.assign(turtle.style, {
             position: "fixed",
             left: "0",

@@ -443,6 +443,60 @@ body::after {
     justify-content: space-between
 }
 
+.turtle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.turtle-message {
+    position: relative;
+    display: block;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+
+    padding: 10px 15px;
+    margin-bottom: 16px;
+
+    background: #fffdf2;
+    border: 3px solid #333;
+    border-radius: 45% 48% 42% 46% / 48% 42% 48% 44%;
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.15);
+
+    color: #333;
+    font-family: "Marker Felt", "Comic Sans MS", cursive;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* Speech bubble tail */
+.turtle-message::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -13px;
+    width: 16px;
+    height: 16px;
+    background: #fffdf2;
+    border-right: 3px solid #333;
+    border-bottom: 3px solid #333;
+    transform: translateX(-50%) rotate(45deg);
+    z-index: -1;
+}
+
+.turtle-emoji {
+    display: block;
+    font-size: 48px;
+    line-height: 1;
+}
+
 .steps {
     position: relative;
     height: var(--node);
