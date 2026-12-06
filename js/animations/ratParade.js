@@ -1,8 +1,12 @@
-export function ratParade() {
-  const w = window.innerWidth;
-  const size = Math.max(32, Math.min(64, w * 0.12));
+export function ratParade(boardEl) {
+  const vw = window.innerWidth;
+  const rect = boardEl?.getBoundingClientRect();
 
-  const enter = Math.max(2500, w * 2.5);
+  const B = rect ? rect.width : Math.min(vw * 0.92, 620);
+  const u = B / 100;
+  const size = B / 4.8;
+
+  const enter = Math.max(2500, vw * 2.5);
   const hold = 3000;
   const exit = enter;
   const total = enter + hold + exit;
@@ -13,33 +17,32 @@ export function ratParade() {
   Object.assign(wrap.style, {
     position: "fixed",
     left: "0",
-    top: "20%",
+    top: rect ? `${Math.max(0, rect.top - u * 19)}px` : "20%",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: `${size * 0.15}px`,
     whiteSpace: "nowrap",
     pointerEvents: "none",
     zIndex: "9999",
     willChange: "transform",
   });
 
-
   const caption = document.createElement("div");
   Object.assign(caption.style, {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: `${size * 0.15}px`,
+    gap: `${u * 2}px`,
     fontFamily: FONT,
-    fontSize: `${size * 0.5}px`,
+    fontSize: `${u * 6.5}px`,
     lineHeight: "1.1",
     letterSpacing: "0.04em",
-    color: "#fff8e6",
-    webkitTextStroke: `${Math.max(3, size * 0.09)}px #0b3d7a`,
+    color: "#000",
     paintOrder: "stroke fill",
-    textShadow: "0 4px 8px rgba(0, 40, 90, 0.45)",
     rotate: "-2deg",
+    marginBottom: `${-u * 4}px`,
+    position: "relative",
+    zIndex: "1",
   });
 
   const text = document.createElement("span");
@@ -49,74 +52,80 @@ export function ratParade() {
   img.src = "media/images/chlebek.png";
   img.alt = "";
   Object.assign(img.style, {
-    height: `${size * 0.8}px`,
+    height: `${u * 8}px`,
     width: "auto",
-    webkitTextStroke: "0",
   });
 
   caption.append(text, img);
 
-
-  const stage = document.createElement("div");
-  Object.assign(stage.style, {
+  const sign = document.createElement("div");
+  Object.assign(sign.style, {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    rotate: "2deg",
+    padding: `${u * 1.5}px ${u * 5}px ${u * 2}px`,
     position: "relative",
-    paddingTop: `${size * 0.9}px`,
+    zIndex: "1",
+    background: "linear-gradient(#fff8e6, #ffe9c4)",
+    border: `${Math.max(3, u * 0.8)}px solid #0b3d7a`,
+    borderRadius: `${u * 3}px`,
+    boxShadow: `0 ${u}px ${u * 2.5}px rgba(0, 40, 90, 0.4)`,
   });
 
-  const sign = document.createElement("div");
-  sign.textContent = "100 LAT";
-  Object.assign(sign.style, {
-    position: "absolute",
-    top: "0",
-    left: "50%",
-    translate: "-50% 0",
-    rotate: "2deg",
-    padding: `${size * 0.05}px ${size * 0.5}px ${size * 0.9}px`,
+  const title = document.createElement("div");
+  title.textContent = "100 LAT";
+  Object.assign(title.style, {
     fontFamily: FONT,
-    fontSize: `${size * 0.8}px`,
-    lineHeight: "1.1",
+    fontSize: `${u * 15}px`,
+    lineHeight: "1.05",
     letterSpacing: "0.06em",
-    color: "#e8504a",
-    webkitTextStroke: `${Math.max(2, size * 0.04)}px #7a1f1a`,
-    paintOrder: "stroke fill",
-    background: "linear-gradient(#fff8e6, #ffe9c4)",
-    border: `${Math.max(3, size * 0.07)}px solid #0b3d7a`,
-    borderRadius: `${size * 0.25}px`,
-    boxShadow: "0 8px 18px rgba(0, 40, 90, 0.4)",
+    color: "#000",
   });
 
   const rats = document.createElement("div");
   Object.assign(rats.style, {
-    position: "relative",
     display: "flex",
-    gap: `${size * 0.08}px`,
+    alignItems: "flex-end",
+    gap: `${u * 0.8}px`,
     fontSize: `${size}px`,
     lineHeight: "1",
+    marginTop: "0px",
+    position: "relative",
+    zIndex: "0",
   });
 
-  ["🎊", "🐀", "🐀", "🐀"].forEach((emoji, i) => {
+  const WHITE = "grayscale(1) brightness(2.4) drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.55))";
+  const BLACK = "grayscale(1) brightness(0.18)";
+  [
+    { emoji: "🎊" },
+    { emoji: "🐀", filter: WHITE },
+    { emoji: "🐀" },
+    { emoji: "🐀", filter: BLACK },
+  ].forEach(({ emoji, filter }, i) => {
     const el = document.createElement("span");
     el.textContent = emoji;
+    if (filter) el.style.filter = filter;
     rats.appendChild(el);
     el.animate(
       [
         { transform: "translateY(0)" },
-        { transform: `translateY(${-size * 0.25}px)` },
+        { transform: `translateY(${-size * 0.2}px)` },
         { transform: "translateY(0)" },
       ],
       { duration: 350, iterations: Infinity, delay: i * 90, easing: "ease-in-out" }
     );
   });
 
-  stage.append(sign, rats);
-  wrap.append(caption, stage);
+  sign.append(title);
+  wrap.append(caption, sign, rats);
   document.body.appendChild(wrap);
 
-  const center = `calc(${w / 2}px - 50%)`;
+  const center = `calc(${vw / 2}px - 50%)`;
 
   const anim = wrap.animate(
     [
-      { transform: `translateX(${w}px)`, easing: "ease-out" },
+      { transform: `translateX(${vw}px)`, easing: "ease-out" },
       { transform: `translateX(${center})`, offset: enter / total },
       { transform: `translateX(${center})`, offset: (enter + hold) / total, easing: "ease-in" },
       { transform: "translateX(-100%)" },
