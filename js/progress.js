@@ -2,7 +2,7 @@ import { solution } from "./puzzle.js";
 import { getValue } from "./tile.js";
 import { milestoneBurst } from "./animations/milestone.js";
 import { ratParade } from "./animations/ratParade.js";
-import { playSparkle, playSfx } from "./audio.js";
+import { playSparkle, playSfx, isSilent } from "./audio.js";
 
 const MILESTONES = [
   { at: 25, emoji: "🐚", level: 1, caption: "Nice!" },
@@ -30,6 +30,14 @@ function measure() {
   return total ? (correct / total) * 100 : 0;
 }
 
+// rats (blurred board + 15s song), then tell the app the game is won
+async function finale() {
+  playSparkle(0, 3);
+  playSfx("finish");
+  await ratParade({ song: isSilent() ? null : undefined }); // null = no song when music is off
+  document.dispatchEvent(new CustomEvent("game-won"));
+}
+
 export function updateProgress({ celebrate = true } = {}) {
   initializeProgress();
   const pct = measure();
@@ -46,9 +54,7 @@ export function updateProgress({ celebrate = true } = {}) {
     if (m.emoji) {
       milestoneBurst(m.emoji, m.caption, m.level);
     } else {
-      playSparkle(0, 3);
-      playSfx("finish");
-      ratParade();
+      finale();
     }
   }
 }

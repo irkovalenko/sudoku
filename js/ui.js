@@ -1,4 +1,4 @@
-import { board } from "./puzzle.js";
+import { board, loadPuzzle } from "./puzzle.js";
 import { state, MAX_ERRORS } from "./state.js";
 import { createTile } from "./tile.js";
 import {
@@ -17,6 +17,7 @@ import { openModal, isModalOpen } from "./modal.js";
 import { helpTeasingMessages, retryMessage } from "./messages.js";
 import { initIdleTurtle } from "./animations/idleTurtle.js";
 import { washAway } from "./animations/washAway.js";
+import { sneakySeagull, partyScreen } from "./animations/finale.js";
 import { updateNumberPad } from "./numberpad.js";
 import { resetProgress } from "./progress.js";
 import { isSilent, toggleSilent, startMusic } from "./audio.js";
@@ -70,6 +71,25 @@ function endGame() {
 }
 
 document.addEventListener("game-over", endGame);
+
+function winGame() {
+    openModal("Chlebek wygrał! 🍞", [
+        {
+            label: "New round",
+            onClick: () =>
+                washAway(() => {
+                    loadPuzzle(state.difficulty); // new puzzle, same difficulty
+                    restartGame(); // rebuilds the board, resets score/errors/progress
+                }).then(() => sneakySeagull("Co, spodobało się?")),
+        },
+        {
+            label: "Nie, wystarczy",
+            onClick: () => partyScreen("Idź świętować"),
+        },
+    ]);
+}
+
+document.addEventListener("game-won", winGame);
 
 export function restartGame() {
     document.getElementById("board").replaceChildren();

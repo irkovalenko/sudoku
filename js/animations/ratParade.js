@@ -1,17 +1,81 @@
-export function ratParade(boardEl) {
+const SONG_SRC = "media/sounds/finish_song.mp3";
+const SONG_MS = 15000;
+const ENTER_MS = 1800;
+const EXIT_MS = 650;
+
+const findBoard = () =>
+  document.getElementById("board") ?? document.getElementById("0-0")?.parentElement ?? null;
+
+function blurBoard(board) {
+  if (!board) return () => { };
+  const prev = {
+    filter: board.style.filter,
+    transition: board.style.transition,
+    pointerEvents: board.style.pointerEvents,
+  };
+  board.style.transition = "filter 0.4s ease";
+  board.style.filter = "blur(6px)";
+  board.style.pointerEvents = "none";
+  return () => {
+    board.style.filter = prev.filter;
+    board.style.pointerEvents = prev.pointerEvents;
+    setTimeout(() => (board.style.transition = prev.transition), 450);
+  };
+}
+
+function playSong(src, ms) {
+  return new Promise((resolve) => {
+    let audio = null;
+    try {
+      if (src) audio = src instanceof HTMLMediaElement ? src : new Audio(src);
+    } catch { }
+
+    const FADE = 500;
+    let fade = null;
+    let done = false;
+
+    const end = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(limit);
+      clearTimeout(fadeStart);
+      clearInterval(fade);
+      if (audio) {
+        audio.pause();
+        audio.volume = 1;
+      }
+      resolve();
+    };
+
+    const limit = setTimeout(end, ms);
+    const fadeStart = setTimeout(() => {
+      if (!audio) return;
+      const from = audio.volume;
+      const t0 = performance.now();
+      fade = setInterval(() => {
+        audio.volume = Math.max(0, from * (1 - (performance.now() - t0) / FADE));
+      }, 50);
+    }, ms - FADE);
+
+    if (audio) {
+      audio.currentTime = 0;
+      audio.addEventListener("ended", end, { once: true });
+      audio.play?.().catch(() => { });
+    }
+  });
+}
+
+export async function ratParade({ board = findBoard(), song = SONG_SRC, songMs = SONG_MS } = {}) {
   const vw = window.innerWidth;
-  const rect = boardEl?.getBoundingClientRect();
+  const rect = board?.getBoundingClientRect();
 
   const B = rect ? rect.width : Math.min(vw * 0.92, 620);
   const u = B / 100;
   const size = B / 4.8;
 
-  const enter = Math.max(2500, vw * 2.5);
-  const hold = 3000;
-  const exit = enter;
-  const total = enter + hold + exit;
-
   const FONT = 'Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif';
+
+  const unblur = blurBoard(board);
 
   const wrap = document.createElement("div");
   Object.assign(wrap.style, {
@@ -25,6 +89,7 @@ export function ratParade(boardEl) {
     pointerEvents: "none",
     zIndex: "9999",
     willChange: "transform",
+    transform: `translateX(${vw}px)`,
   });
 
   const caption = document.createElement("div");
@@ -38,9 +103,10 @@ export function ratParade(boardEl) {
     lineHeight: "1.1",
     letterSpacing: "0.04em",
     color: "#000",
+    webkitTextStroke: `${Math.max(2, u * 0.6)}px #fff`,
     paintOrder: "stroke fill",
     rotate: "-2deg",
-    marginBottom: `${-u * 4}px`,
+    marginBottom: `${-u * 1}px`,
     position: "relative",
     zIndex: "1",
   });
@@ -51,10 +117,7 @@ export function ratParade(boardEl) {
   const img = document.createElement("img");
   img.src = "media/images/chlebek.png";
   img.alt = "";
-  Object.assign(img.style, {
-    height: `${u * 8}px`,
-    width: "auto",
-  });
+  Object.assign(img.style, { height: `${u * 8}px`, width: "auto" });
 
   caption.append(text, img);
 
@@ -90,30 +153,30 @@ export function ratParade(boardEl) {
     gap: `${u * 0.8}px`,
     fontSize: `${size}px`,
     lineHeight: "1",
-    marginTop: "0px",
+    marginTop: `${-u * 5}px`, // tuck the rats under the bottom edge of the box
     position: "relative",
     zIndex: "0",
   });
-
-  const WHITE = "grayscale(1) brightness(2.4) drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.55))";
-  const BLACK = "grayscale(1) brightness(0.18)";
+  const hops = [];
   [
     { emoji: "🎊" },
-    { emoji: "🐀", filter: WHITE },
     { emoji: "🐀" },
-    { emoji: "🐀", filter: BLACK },
+    { emoji: "🐀" },
+    { emoji: "🐀" },
   ].forEach(({ emoji, filter }, i) => {
     const el = document.createElement("span");
     el.textContent = emoji;
     if (filter) el.style.filter = filter;
     rats.appendChild(el);
-    el.animate(
-      [
-        { transform: "translateY(0)" },
-        { transform: `translateY(${-size * 0.2}px)` },
-        { transform: "translateY(0)" },
-      ],
-      { duration: 350, iterations: Infinity, delay: i * 90, easing: "ease-in-out" }
+    hops.push(
+      el.animate(
+        [
+          { transform: "translateY(0)" },
+          { transform: `translateY(${-size * 0.25}px)` },
+          { transform: "translateY(0)" },
+        ],
+        { duration: 350, iterations: Infinity, delay: i * 90, easing: "ease-in-out" }
+      )
     );
   });
 
@@ -123,14 +186,26 @@ export function ratParade(boardEl) {
 
   const center = `calc(${vw / 2}px - 50%)`;
 
-  const anim = wrap.animate(
-    [
-      { transform: `translateX(${vw}px)`, easing: "ease-out" },
-      { transform: `translateX(${center})`, offset: enter / total },
-      { transform: `translateX(${center})`, offset: (enter + hold) / total, easing: "ease-in" },
-      { transform: "translateX(-100%)" },
-    ],
-    { duration: total, fill: "forwards" }
+  // the song starts together with the parade
+  const songDone = playSong(song, songMs);
+
+  // 1) hop in to the centre
+  const enter = wrap.animate(
+    [{ transform: `translateX(${vw}px)` }, { transform: `translateX(${center})` }],
+    { duration: ENTER_MS, easing: "ease-out", fill: "forwards" }
   );
-  anim.onfinish = () => wrap.remove();
+
+  // 2) stay in the centre, bouncing, until the song is over
+  await Promise.all([enter.finished, songDone]);
+
+  // 3) song is over: the rats hop off to the left, fast
+  hops.forEach((h) => (h.playbackRate = 2.6));
+  const exit = wrap.animate(
+    [{ transform: `translateX(${center})` }, { transform: "translateX(-100%)" }],
+    { duration: EXIT_MS, easing: "cubic-bezier(0.6, 0, 1, 0.7)", fill: "forwards" }
+  );
+  await exit.finished;
+
+  wrap.remove();
+  unblur();
 }
