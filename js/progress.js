@@ -6,7 +6,7 @@ import { playSparkle, playSfx } from "./audio.js";
 
 const MILESTONES = [
   { at: 25, emoji: "🐚", level: 1, caption: "Nice!" },
-  { at: 50, emoji: "🐟", level: 2, caption: "Ryba w wodzie!" },
+  { at: 50, emoji: "🐟", level: 2, caption: "Ryba\nw wodzie!" },
   { at: 75, emoji: "🦈", level: 3, caption: "Killin' it!" },
   { at: 100 },
 ];
