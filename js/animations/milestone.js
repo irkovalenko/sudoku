@@ -80,9 +80,7 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
       letterSpacing: "1px",
       whiteSpace: "pre-line",
       color: "#090909",
-      webkitTextStroke: `${Math.max(4, size * 0.05)}px #e3e2e6`,
       paintOrder: "stroke fill",
-      textShadow: "0 2px 6px rgba(0, 40, 90, 0.7)",
     });
     stage.append(label);
     label.animate(
