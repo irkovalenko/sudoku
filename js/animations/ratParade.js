@@ -106,7 +106,7 @@ export async function ratParade({ board = findBoard(), song = SONG_SRC, songMs =
     webkitTextStroke: `${Math.max(2, u * 0.6)}px #fff`,
     paintOrder: "stroke fill",
     rotate: "-2deg",
-    marginBottom: `${-u * 1}px`,
+    marginBottom: `${u * 5}px`, // clear gap above the sign (both are slightly rotated)
     position: "relative",
     zIndex: "1",
   });
@@ -153,7 +153,7 @@ export async function ratParade({ board = findBoard(), song = SONG_SRC, songMs =
     gap: `${u * 0.8}px`,
     fontSize: `${size}px`,
     lineHeight: "1",
-    marginTop: `${-u * 5}px`, // tuck the rats under the bottom edge of the box
+    marginTop: `${size * 0.25 + u * 5}px`, // hop height + clear gap: rats sit fully below the sign
     position: "relative",
     zIndex: "0",
   });
