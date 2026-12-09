@@ -75,7 +75,9 @@ export async function ratParade({ board = findBoard(), song = SONG_SRC, songMs =
 
   const FONT = 'Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif';
 
-  const unblur = blurBoard(board);
+  const blurOverlay = document.createElement("div");
+  blurOverlay.id = "rat-parade-blur";
+  document.body.appendChild(blurOverlay);
 
   const wrap = document.createElement("div");
   Object.assign(wrap.style, {
@@ -207,5 +209,5 @@ export async function ratParade({ board = findBoard(), song = SONG_SRC, songMs =
   await exit.finished;
 
   wrap.remove();
-  unblur();
+  blurOverlay.remove();
 }

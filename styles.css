@@ -126,6 +126,15 @@ body::after {
     box-shadow: 0 8px 24px rgba(0, 70, 130, 0.35);
 }
 
+#rat-parade-blur {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9998;
+  pointer-events: none;
+}
+
 .tile {
     position: relative;
     display: flex;
