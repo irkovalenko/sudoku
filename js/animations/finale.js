@@ -1,91 +1,57 @@
-// What happens after the rat parade: a sneaky seagull for "New round",
-// and a full-screen confetti screen for "Nie, wystarczy".
-
 const FONT = 'Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif';
-
-// ---------------------------------------------------------------- sneaky seagull
-
-// Peeks in from the bottom-right corner, teases the player, and slips away again.
 export function sneakySeagull(message = "Co, spodobało się?", { stay = 2600 } = {}) {
-    const size = 96;
+    const size = Math.min(window.innerWidth * 0.42, 260);
 
     const box = document.createElement("div");
     Object.assign(box.style, {
         position: "fixed",
-        right: "0",
-        bottom: "14%",
+        left: "50%",
+        top: "50%",
         display: "flex",
-        alignItems: "flex-end",
-        gap: "4px",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "18px",
         pointerEvents: "none",
         zIndex: "10001",
         willChange: "transform",
-        transform: `translateX(${size * 4}px)`, // hidden until the animation starts
+        transform: "translate(-50%, -50%)",
+        width: "max-content",
+        maxWidth: "95vw",
     });
 
     const bubble = document.createElement("div");
+    bubble.className = "message-box";
     bubble.textContent = message;
-    Object.assign(bubble.style, {
-        marginBottom: `${size * 0.55}px`,
-        padding: "10px 14px",
-        font: `700 20px/1.15 ${FONT}`,
-        letterSpacing: "0.03em",
-        color: "#000",
-        background: "#fff8e6",
-        border: "3px solid #0b3d7a",
-        borderRadius: "16px 16px 4px 16px",
-        boxShadow: "0 4px 10px rgba(0, 40, 90, 0.35)",
-        whiteSpace: "nowrap",
-    });
-
     const bird = document.createElement("img");
-    bird.src = "media/images/seagull.png"; // faces left
+    bird.src = "media/images/seagull.png";
     bird.alt = "";
     Object.assign(bird.style, {
         width: `${size}px`,
         height: `${size}px`,
+        objectFit: "contain",
+        flexShrink: "0",
         filter: "drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45))",
     });
 
     box.append(bubble, bird);
     document.body.append(box);
 
-    const hidden = size * 4;
-    const peek = size * 0.45; // the seagull sticks out half-hidden behind the screen edge
-
     return (async () => {
-        // creep in, slowly, as if it hopes nobody notices
-        await box.animate(
-            [
-                { transform: `translateX(${hidden}px) rotate(8deg)` },
-                { transform: `translateX(${peek}px) rotate(-6deg)` },
-            ],
-            { duration: 700, easing: "ease-out", fill: "forwards" }
-        ).finished;
 
-        // little head-bob while the message is showing
         const bob = bird.animate(
-            [{ transform: "translateY(0)" }, { transform: "translateY(-5px)" }, { transform: "translateY(0)" }],
-            { duration: 500, iterations: Infinity, easing: "ease-in-out" }
+            [
+                { transform: "translateY(0)" },
+                { transform: "translateY(-9px)" },
+                { transform: "translateY(0)" },
+            ],
+            { duration: 600, iterations: Infinity, easing: "ease-in-out" }
         );
         await new Promise((r) => setTimeout(r, stay));
         bob.cancel();
-
-        // and gone
-        await box.animate(
-            [
-                { transform: `translateX(${peek}px) rotate(-6deg)` },
-                { transform: `translateX(${hidden}px) rotate(8deg)` },
-            ],
-            { duration: 450, easing: "ease-in", fill: "forwards" }
-        ).finished;
         box.remove();
     })();
 }
 
-// ---------------------------------------------------------------- confetti screen
-
-// Large, full-screen confetti with a big message. Tap anywhere to close it.
 export function partyScreen(message = "Idź świętować") {
     const overlay = document.createElement("div");
     Object.assign(overlay.style, {
@@ -120,7 +86,6 @@ export function partyScreen(message = "Idź świętować") {
         paintOrder: "stroke fill",
         pointerEvents: "none",
     });
-    // keep long messages on two lines so they can be big
     if (message.includes(" ")) label.textContent = message.replace(" ", "\n");
 
     overlay.append(canvas, label);
@@ -149,7 +114,7 @@ export function partyScreen(message = "Idź świętować") {
     window.addEventListener("resize", resize);
 
     const COLORS = ["#e8504a", "#ffd24a", "#00BEEA", "#76DFFF", "#ffffff", "#7ad37a", "#ff8fc7"];
-    const unit = Math.max(W, 360) / 360; // confetti is big: scales with the screen
+    const unit = Math.max(W, 360) / 360;
     const piece = (burst) => ({
         x: burst ? W / 2 : Math.random() * W,
         y: burst ? H / 2 : -20 * unit,
@@ -174,23 +139,23 @@ export function partyScreen(message = "Idź świętować") {
         ctx.clearRect(0, 0, W, H);
         for (let i = 0; i < pieces.length; i++) {
             const p = pieces[i];
-            p.vy += 500 * dt; // gravity
-            p.vx *= 1 - 0.8 * dt; // air drag
-            p.vy = Math.min(p.vy, 320 * unit); // terminal velocity: flutters down
+            p.vy += 500 * dt;
+            p.vx *= 1 - 0.8 * dt;
+            p.vy = Math.min(p.vy, 320 * unit);
             p.x += p.vx * dt + Math.sin(p.flip) * 30 * dt;
             p.y += p.vy * dt;
             p.rot += p.vr * dt;
             p.flip += 6 * dt;
-            if (p.y > H + 30) pieces[i] = piece(false); // endless rain
+            if (p.y > H + 30) pieces[i] = piece(false);
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
-            ctx.scale(1, Math.cos(p.flip)); // tumbling in 3D
+            ctx.scale(1, Math.cos(p.flip));
             ctx.fillStyle = p.color;
             ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
             ctx.restore();
         }
-        // keep topping up the rain
+
         if (pieces.length < 260 && Math.random() < 0.6) pieces.push(piece(false));
         if (!closed) raf = requestAnimationFrame(frame);
     };

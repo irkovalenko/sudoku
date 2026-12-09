@@ -9,10 +9,8 @@ export function initIdleTurtle({
     debug = true,
 } = {}) {
     const lane = document.getElementById("turtle-lane");
-    const log = (...a) => debug && console.log("[idleTurtle]", ...a);
 
     if (!lane) {
-        console.warn("[idleTurtle] #turtle-lane not found");
         return;
     }
 
@@ -34,18 +32,16 @@ export function initIdleTurtle({
 
     function startWalk() {
         if (!canRun()) {
-            log("blocked by canRun, retrying");
             arm(retryMs);
             return;
         }
 
         const rect = lane.getBoundingClientRect();
-        log("walking, lane rect:", rect);
 
         turtle = document.createElement("div");
         turtle.className = "turtle";
         turtle.innerHTML = `
-  <div class="turtle-message">
+  <div class="message-box">
     Coś wolno Ci idzie ...
   </div>
   <span class="turtle-emoji">🐢</span>
@@ -79,5 +75,4 @@ export function initIdleTurtle({
 
     EVENTS.forEach((e) => document.addEventListener(e, onActivity));
     arm();
-    log("armed, first walk in", idleMs, "ms");
 }

@@ -461,43 +461,21 @@ body::after {
     pointer-events: none;
 }
 
-.turtle-message {
-    position: relative;
-    display: block;
-    width: max-content;
-    max-width: calc(100vw - 32px);
-    box-sizing: border-box;
-
-    padding: 10px 15px;
-    margin-bottom: 16px;
-
-    background: #fffdf2;
-    border: 3px solid #333;
-    border-radius: 45% 48% 42% 46% / 48% 42% 48% 44%;
-    box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.15);
-
-    color: #333;
-    font-family: "Marker Felt", "Comic Sans MS", cursive;
-    font-size: 19px;
-    font-weight: bold;
-    line-height: 1.2;
+.message-box {
+    padding: 12px 18px;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-weight: 700;
+    font-size: clamp(16px, 2.5vw, 24px);
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+    color: #000;
+    background: #fff8e6;
+    border: 3px solid #0b3d7a;
+    border-radius: 20px 20px 5px 20px;
+    box-shadow: 0 5px 14px rgba(0, 40, 90, 0.35);
     text-align: center;
-    overflow-wrap: break-word;
-}
-
-/* Speech bubble tail */
-.turtle-message::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -13px;
-    width: 16px;
-    height: 16px;
-    background: #fffdf2;
-    border-right: 3px solid #333;
-    border-bottom: 3px solid #333;
-    transform: translateX(-50%) rotate(45deg);
-    z-index: -1;
+    white-space: normal;
+    max-width: 55vw;
 }
 
 .turtle-emoji {
