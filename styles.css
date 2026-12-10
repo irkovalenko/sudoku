@@ -462,20 +462,28 @@ body::after {
 }
 
 .message-box {
-    padding: 12px 18px;
+    padding: 24px 36px;
+
     font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
     font-weight: 700;
-    font-size: clamp(16px, 2.5vw, 24px);
-    line-height: 1.15;
+    font-size: clamp(18px, 2.8vw, 28px);
+    line-height: 1.2;
     letter-spacing: 0.03em;
+
     color: #000;
     background: #fff8e6;
+
     border: 3px solid #0b3d7a;
-    border-radius: 20px 20px 5px 20px;
+    border-radius: 24px 24px 8px 24px;
+
     box-shadow: 0 5px 14px rgba(0, 40, 90, 0.35);
+
     text-align: center;
     white-space: normal;
-    max-width: 55vw;
+
+    width: max-content;
+    max-width: 85vw;
+    box-sizing: border-box;
 }
 
 .turtle-emoji {

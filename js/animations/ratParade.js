@@ -96,7 +96,6 @@ export async function ratParade({
     transform: `translate(${vw}px, -50%)`,
   });
 
-  // Message box
   const messageBox = document.createElement("div");
   messageBox.className = "message-box";
 
@@ -105,12 +104,10 @@ export async function ratParade({
     flexDirection: "column",
     alignItems: "center",
     gap: `${u * 1.5}px`,
-    maxWidth: "90vw",
     position: "relative",
     zIndex: "1",
   });
 
-  // Caption
   const caption = document.createElement("div");
 
   Object.assign(caption.style, {
@@ -135,7 +132,6 @@ export async function ratParade({
 
   caption.append(text, img);
 
-  // 100 LAT title
   const title = document.createElement("div");
   title.textContent = "100 LAT";
 
@@ -149,7 +145,6 @@ export async function ratParade({
 
   messageBox.append(caption, title);
 
-  // Rats
   const rats = document.createElement("div");
 
   Object.assign(rats.style, {
@@ -198,13 +193,9 @@ export async function ratParade({
   wrap.append(messageBox, rats);
   document.body.appendChild(wrap);
 
-  // Horizontal center position
   const center = `calc(${vw / 2}px - 50%)`;
-
-  // Start the song
   const songDone = playSong(song, songMs);
 
-  // 1. Enter from the right and stop in the screen center
   const enter = wrap.animate(
     [
       { transform: `translate(${vw}px, -50%)` },
@@ -217,10 +208,8 @@ export async function ratParade({
     }
   );
 
-  // 2. Stay centered while the song plays
   await Promise.all([enter.finished, songDone]);
 
-  // 3. Speed up the rats and leave to the left
   hops.forEach((h) => {
     h.playbackRate = 2.6;
   });

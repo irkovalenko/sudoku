@@ -1,4 +1,28 @@
 const FONT = 'Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif';
+const SEAGULL_SVG = `
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <!-- legs -->
+  <path d="M47,66 L45,88 M45,88 L39,91 M45,88 L50,91" stroke="#e39a12" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M59,66 L59,88 M59,88 L53,91 M59,88 L64,91" stroke="#f0a91c" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- tail -->
+  <path d="M80,52 L97,60 L83,63 Z" fill="#5b6168"/>
+  <!-- body -->
+  <path d="M24,30 C21,48 30,66 52,67 C66,68 78,62 86,56 C78,50 66,44 55,40 C47,37 43,32 43,26 Z" fill="#eef1f4"/>
+  <path d="M27,48 C32,60 42,66 54,67 C68,67 78,62 86,56 C76,64 62,70 50,69 C38,68 30,60 27,48 Z" fill="#d9dee3"/>
+  <!-- head -->
+  <circle cx="34" cy="26" r="12" fill="#f6f8fa"/>
+  <path d="M23,23.5 L9,28 L23,31.5 Z" fill="#f5b81f"/>
+  <path d="M23,28 L9,28 L23,31.5 Z" fill="#e39a12"/>
+  <g class="eye">
+    <circle cx="30.5" cy="23" r="2.1" fill="#2f3337"/>
+    <circle cx="29.9" cy="22.4" r="0.7" fill="#fff"/>
+  </g>
+  <!-- wing -->
+  <path d="M44,41 C56,35 74,42 93,56 C80,61 64,63 53,59 C46,55 42,48 44,41 Z" fill="#c9d0d6"/>
+  <path d="M77,46 C84,49 89,52 93,56 C88,58 83,59 79,59 C76,55 75,50 77,46 Z" fill="#4f565d"/>
+  <path d="M50,47 C58,46 66,48 72,51" stroke="#b5bdc4" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg>`;
+
 export function sneakySeagull(message = "Co, spodobało się?", { stay = 2600 } = {}) {
     const size = Math.min(window.innerWidth * 0.42, 260);
 
@@ -22,13 +46,12 @@ export function sneakySeagull(message = "Co, spodobało się?", { stay = 2600 } 
     const bubble = document.createElement("div");
     bubble.className = "message-box";
     bubble.textContent = message;
-    const bird = document.createElement("img");
-    bird.src = "media/images/seagull.png";
-    bird.alt = "";
+    const bird = document.createElement("div");
+    bird.setAttribute("aria-hidden", "true");
+    bird.innerHTML = SEAGULL_SVG;
     Object.assign(bird.style, {
         width: `${size}px`,
         height: `${size}px`,
-        objectFit: "contain",
         flexShrink: "0",
         filter: "drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45))",
     });
@@ -46,8 +69,21 @@ export function sneakySeagull(message = "Co, spodobało się?", { stay = 2600 } 
             ],
             { duration: 600, iterations: Infinity, easing: "ease-in-out" }
         );
+        // occasional blink
+        const eye = bird.querySelector(".eye");
+        if (eye) Object.assign(eye.style, { transformBox: "fill-box", transformOrigin: "center" });
+        const blink = eye?.animate(
+            [
+                { transform: "scaleY(1)" },
+                { transform: "scaleY(1)", offset: 0.9 },
+                { transform: "scaleY(0.1)", offset: 0.95 },
+                { transform: "scaleY(1)" },
+            ],
+            { duration: 1800, iterations: Infinity }
+        );
         await new Promise((r) => setTimeout(r, stay));
         bob.cancel();
+        blink?.cancel();
         box.remove();
     })();
 }
