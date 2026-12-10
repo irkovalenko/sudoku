@@ -153,7 +153,7 @@ export async function ratParade({
     gap: `${u * 0.8}px`,
     fontSize: `${size}px`,
     lineHeight: "1",
-    marginTop: `${u * 3}px`,
+    marginTop: `${u * 6}px`,
     position: "relative",
     zIndex: "0",
   });
