@@ -36,20 +36,29 @@ export function initIdleTurtle({
             return;
         }
 
-        const rect = lane.getBoundingClientRect();
+        const numbers = document.getElementById("numbers");
+
+        if (!numbers) {
+            arm(retryMs);
+            return;
+        }
+
+        const rect = numbers.getBoundingClientRect();
 
         turtle = document.createElement("div");
         turtle.className = "turtle";
+
         turtle.innerHTML = `
-  <div class="message-box">
-    Coś wolno Ci idzie ...
-  </div>
-  <span class="turtle-emoji">🐢</span>
+    <div class="message-box">
+        Coś wolno Ci idzie ...
+    </div>
+    <span class="turtle-emoji">🐢</span>
 `;
+
         Object.assign(turtle.style, {
             position: "fixed",
             left: "0",
-            top: `${rect.top + rect.height / 2 - 24}px`,
+            top: `${rect.top - 90}px`,
         });
         document.body.append(turtle);
 
