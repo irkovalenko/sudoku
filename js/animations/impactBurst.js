@@ -46,7 +46,7 @@ export function impactBurst(delayMs = 0, word = WORDS[Math.floor(Math.random() *
   text.setAttribute("stroke-width", "4");
   text.setAttribute("paint-order", "stroke");
   text.setAttribute("stroke-linejoin", "round");
-  text.style.fontFamily = 'Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif';
+  text.style.fontFamily = "Impact, Helvetica, Futura";
 
   svg.append(star, text);
   document.body.appendChild(svg);
