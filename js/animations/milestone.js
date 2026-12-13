@@ -76,7 +76,6 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
       marginTop: "8px",
       fontFamily: '"Impact", "Marker Felt", Comic Sans MS, sans-serif',
       fontSize: `${Math.min(Math.max(28, size * 0.4), window.innerWidth / (caption.length * 0.55))}px`,
-      fontWeight: "bold",
       letterSpacing: "1px",
       whiteSpace: "pre-line",
       color: "#090909",

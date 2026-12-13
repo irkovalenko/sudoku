@@ -26,8 +26,20 @@ body {
     -webkit-user-select: none;
     user-select: none;
 
-    background-image: url(media/images/beach.jpeg);
+    background-color: #7fc4e8;
     background-size: cover;
+}
+
+#bg-animation {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#bg-animation svg {
+    width: 100%;
+    height: 100%;
 }
 
 body::before {
@@ -186,8 +198,8 @@ body::after {
 }
 
 #tools button {
-    width: 56px;
-    height: 56px;
+    width: 50px;
+    height: 50px;
     flex-shrink: 0;
     display: flex;
     justify-content: center;
@@ -208,8 +220,8 @@ body::after {
 
 .tool-icon {
     display: block;
-    width: 34px;
-    height: 34px;
+    width: 25px;
+    height: 25px;
     object-fit: contain;
 }
 
@@ -431,7 +443,7 @@ body::after {
 }
 
 #progress {
-    --node: clamp(28px, 7.5vw, 38px);
+    --node: clamp(40px, 10vw, 50px);
     width: min(94vw, 560px);
     margin-block: auto;
     padding: 0 calc(var(--node) / 2);
