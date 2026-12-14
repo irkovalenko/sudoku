@@ -3,20 +3,27 @@ import { initModal } from "./modal.js";
 import { initDifficulty } from "./difficulty.js";
 import { loadPuzzle } from "./puzzle.js";
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+import { DotLottie } from "https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web/+esm";
 
-const bg = lottie.loadAnimation({
-  container: document.getElementById("bg-animation"),
-  renderer: "svg",
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const portrait = window.matchMedia("(orientation: portrait)");
+
+const canvas = document.createElement("canvas");
+document.getElementById("bg-animation").replaceChildren(canvas);
+
+const bgConfig = () => ({
+  src: `media/images/bg/${portrait.matches ? "portrait" : "landscape"}.lottie`,
   loop: true,
   autoplay: !reduceMotion,
-  path: "media/images/bg.json",
-  rendererSettings: {
-    preserveAspectRatio: "xMidYMid slice",
+  layout: { fit: "cover", align: [0.5, 0.5] },
+  renderConfig: {
+    autoResize: true,
+    devicePixelRatio: Math.min(window.devicePixelRatio, 1.5),
   },
 });
 
-if (reduceMotion) bg.goToAndStop(0, true);
+const bg = new DotLottie({ canvas, ...bgConfig() });
+portrait.addEventListener("change", () => bg.load(bgConfig()));
 
 buildNumberPad();
 buildBoard();

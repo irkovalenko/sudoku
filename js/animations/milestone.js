@@ -15,7 +15,6 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
     zIndex: "9999",
   });
 
-
   const stage = document.createElement("div");
 
   Object.assign(stage.style, {
@@ -50,9 +49,9 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
     background: `
     radial-gradient(
       ellipse,
-      rgba(255, 202, 125, 0.65) 0%,
-      rgba(255, 224, 180, 0.48) 40%,
-      rgba(255, 238, 210, 0.22) 68%,
+       rgba(100, 235, 220, 0.75) 0%,
+      rgba(45, 205, 195, 0.55) 35%,
+        rgba(20, 170, 175, 0.30) 68%,
       transparent 100%
     )
   `,
@@ -62,7 +61,6 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
   });
 
   stage.append(halo);
-
 
   const main = document.createElement("span");
   main.textContent = emoji;
@@ -74,18 +72,23 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
     label.textContent = caption;
     Object.assign(label.style, {
       marginTop: "8px",
-      fontFamily: '"Impact", "Marker Felt", Comic Sans MS, sans-serif',
-      fontSize: `${Math.min(Math.max(28, size * 0.4), window.innerWidth / (caption.length * 0.55))}px`,
+      fontFamily: 'Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif',
+      fontSize: `${Math.min(Math.max(28, size * 0.4), window.innerWidth / (caption.length * 0.55)) * 0.8}px`,
       letterSpacing: "1px",
       whiteSpace: "pre-line",
-      color: "#090909",
+      color: "#FFF3C4",
       paintOrder: "stroke fill",
     });
     stage.append(label);
     label.animate(
-      [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1, offset: 0.45 },
-      { opacity: 1, offset: 0.8 }, { opacity: 0 }],
-      { duration: 2200, fill: "both" }
+      [
+        { opacity: 0 },
+        { opacity: 0, offset: 0.3 },
+        { opacity: 1, offset: 0.45 },
+        { opacity: 1, offset: 0.8 },
+        { opacity: 0 },
+      ],
+      { duration: 2200, fill: "both" },
     );
   }
 
@@ -109,10 +112,17 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
     s.animate(
       [
         { transform: "translate(-50%, -50%) scale(0)", opacity: 0 },
-        { transform: `translate(-50%, -50%) translate(${x}px, ${y}px) scale(1)`, opacity: 1, offset: 0.5 },
-        { transform: `translate(-50%, -50%) translate(${x * 1.2}px, ${y * 1.2}px) scale(0)`, opacity: 0 },
+        {
+          transform: `translate(-50%, -50%) translate(${x}px, ${y}px) scale(1)`,
+          opacity: 1,
+          offset: 0.5,
+        },
+        {
+          transform: `translate(-50%, -50%) translate(${x * 1.2}px, ${y * 1.2}px) scale(0)`,
+          opacity: 0,
+        },
       ],
-      { duration: 900, delay: 700, easing: "ease-out", fill: "both" }
+      { duration: 900, delay: 700, easing: "ease-out", fill: "both" },
     );
   }
 
@@ -128,7 +138,7 @@ export function milestoneBurst(emoji, caption = "", level = 1) {
       { transform: "scale(1)", opacity: 1, offset: 0.8 },
       { transform: "scale(1.1)", opacity: 0 },
     ],
-    { duration: 2200, fill: "both" }
+    { duration: 2200, fill: "both" },
   );
   anim.onfinish = () => wrap.remove();
 }

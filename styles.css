@@ -354,6 +354,7 @@ body::after {
     color: var(--navy);
     cursor: pointer;
     transition: transform 0.1s, color 0.1s;
+     -webkit-text-stroke: 1.5px white;
 }
 
 .number:hover {
@@ -446,7 +447,7 @@ body::after {
     --node: clamp(40px, 10vw, 50px);
     width: min(94vw, 560px);
     margin-block: auto;
-    padding: 0 calc(var(--node) / 2);
+    padding: 0 calc(var(--node) / 0.6);
 }
 
 #numbers {
@@ -505,8 +506,8 @@ body::after {
 .steps::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: calc(var(--node)/-2);
+  right: calc(var(--node)/-2); 
   top: 50%;
   height: 100%;
   translate: 0 -50%;
@@ -690,4 +691,55 @@ body::after {
         transform: scale(1);
         color: inherit;
     }
+}
+
+#bg-animation canvas { display: block; width: 100%; height: 100%; }
+
+body {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(6px, 2dvh, 18px) 14px;
+    gap: clamp(4px, 1.2dvh, 14px);
+}
+
+.panel, #progress, #tools, #numbers { flex: none; margin: 0; }
+
+#progress {
+    --node: clamp(28px, min(10vw, 5.5dvh), 50px);
+    padding: 0 calc(var(--node) / 2);
+}
+
+#turtle-lane { height: clamp(20px, 5dvh, 48px); }
+
+#board-area {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    container-type: size;
+}
+
+#board { margin: 0; width: min(100cqw, 100cqh, 520px); }
+
+.value { font-size: min(6cqmin, 30px); }
+.notes { font-size: min(2.3cqmin, 11px); }
+
+#tools button { width: clamp(36px, 7dvh, 50px); height: clamp(36px, 7dvh, 50px); }
+.number { font-size: clamp(22px, min(6.6vw, 5.5dvh), 43px); }
+
+/* phones held sideways: board left, controls right */
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: repeat(4, auto);
+        align-content: space-evenly;
+        justify-items: center;
+        column-gap: 16px;
+    }
+    #board-area { grid-column: 1; grid-row: 1 / -1; height: 100%; }
+    .panel, #progress, #tools, #numbers { grid-column: 2; width: 100%; }
+    #turtle-lane { display: none; }
 }
