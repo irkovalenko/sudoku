@@ -9,20 +9,21 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const portrait = window.matchMedia("(orientation: portrait)");
 
 const canvas = document.createElement("canvas");
+canvas.style.cssText = "display:block;width:100%;height:100%";
 document.getElementById("bg-animation").replaceChildren(canvas);
 
 const bgConfig = () => ({
   src: `media/images/bg/${portrait.matches ? "portrait" : "landscape"}.lottie`,
   loop: true,
   autoplay: !reduceMotion,
-  layout: { fit: "cover", align: [0.5, 0.5] },
-  renderConfig: {
-    autoResize: true,
-    devicePixelRatio: Math.min(window.devicePixelRatio, 1.5),
-  },
+  //layout: { fit: "cover", align: [0.5, 0.5] },
+  layout: { fit: "fill" },
+  renderConfig: { autoResize: true },
 });
 
 const bg = new DotLottie({ canvas, ...bgConfig() });
+bg.addEventListener("loadError", (e) => console.error("Background failed:", e));
+bg.addEventListener("load", () => bg.resize());
 portrait.addEventListener("change", () => bg.load(bgConfig()));
 
 buildNumberPad();
