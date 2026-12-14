@@ -348,7 +348,7 @@ body::after {
 
 .number {
     flex: 1;
-    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-family: Impact,'Anton', 'Arial Narrow', sans-serif;
     font-size: clamp(24px, 6.6vw, 43px);
     line-height: 1;
     color: var(--navy);
