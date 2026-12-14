@@ -355,6 +355,7 @@ body::after {
     cursor: pointer;
     transition: transform 0.1s, color 0.1s;
      -webkit-text-stroke: 0.035em white;
+     paint-order: stroke fill;
 }
 
 .number:hover {
@@ -729,27 +730,31 @@ body {
 #tools button { width: clamp(36px, 7dvh, 50px); height: clamp(36px, 7dvh, 50px); }
 .number { font-size: clamp(22px, min(6.6vw, 5.5dvh), 43px); }
 
-/* phones held sideways: board left, controls right */
-@media (orientation: landscape) and (max-height: 500px) {
-    body {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: repeat(4, auto);
-        align-content: space-evenly;
-        justify-items: center;
-        column-gap: 16px;
-    }
-    #board-area { grid-column: 1; grid-row: 1 / -1; height: 100%; }
-    .panel, #progress, #tools, #numbers { grid-column: 2; width: 100%; }
-    #turtle-lane { display: none; }
-}
-
 @media (max-width: 600px) and (orientation: portrait) {
-    #board-area {
-        place-items: start center;
+    body {
+        justify-content: space-between;
     }
 
-    #progress {
-        margin-block: 1.5dvh;
+    #board-area {
+        flex: none;
+        container-type: normal;
+    }
+
+    #board {
+        width: min(94vw, 50dvh, 520px);
+        aspect-ratio: 1 / 1;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        grid-template-rows: repeat(9, minmax(0, 1fr));
+        container-type: size;
+    }
+
+    #progress,
+    #tools {
+        margin-block: 0;
+    }
+
+    #turtle-lane {
+        height: 3dvh;
+        overflow: visible;
     }
 }
