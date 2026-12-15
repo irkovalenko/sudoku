@@ -16,7 +16,6 @@ const bgConfig = () => ({
   src: `media/images/bg/${portrait.matches ? "portrait" : "landscape"}.lottie`,
   loop: true,
   autoplay: !reduceMotion,
-  //layout: { fit: "cover", align: [0.5, 0.5] },
   layout: { fit: "fill" },
   renderConfig: { autoResize: true },
 });

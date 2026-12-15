@@ -2,8 +2,8 @@ import { state } from "./state.js";
 
 export const difficultyLevels = [
   { id: "easy", label: "🟢 Easy-peasy" },
-  { id: "medium", label: "🟡 Medium" },
-  { id: "hard", label: "🔴 Hard" },
+  { id: "medium", label: "🟡 Impressive" },
+  { id: "hard", label: "🔴 OMG" },
 ];
 
 export function initDifficulty(onChange) {
