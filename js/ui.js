@@ -174,8 +174,8 @@ export function bindControls() {
         musicBtn.classList.toggle("tool-active", !muted);
 
         musicIcon.src = muted
-            ? "media/images/newTools/silent-mode.png"
-            : "media/images/newTools/music.svg";
+            ? "media/images/tools/silent-mode.png"
+            : "media/images/tools/music.svg";
 
         musicBtn.dataset.tooltip = muted ? "music off" : "music on";
         musicBtn.setAttribute(
